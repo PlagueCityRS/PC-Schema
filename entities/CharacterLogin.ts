@@ -9,15 +9,15 @@ export class CharacterLogin {
     @Property({ type: 'text' })
     profile!: String;
 
-    @Property({ type: 'boolean' })
-    loggedIn!: Boolean;
+    @Property({ type: 'number', default: 0 })
+    loggedIn: number = 0;
 
     @Property({ type: 'datetime' })
-    loginTime?: Date = new Date();
+    loginTime?: Date;
 
-    @Property({ type: 'boolean' })
-    loggedOut!: Boolean;
+    @Property({ type: 'number', default: 0 })
+    loggedOut: number = 0;
 
     @Property({ type: 'datetime' })
-    logoutTime?: Date = new Date();
+    logoutTime?: Date;
 }

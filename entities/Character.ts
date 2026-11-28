@@ -41,7 +41,7 @@ export class Character {
     offences = new Collection<Offence>(this);
 
     @ManyToOne(() => Account)
-    account!: Account;
+    account?: Account;
 
     /* Forum Related Properties */
     @Property({ default: 0, type: 'number' })
