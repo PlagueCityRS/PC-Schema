@@ -20,22 +20,22 @@ export class OffenceReport {
     reporter!: Character;
 
     @ManyToOne(() => Character)
-    offender!: Character;
+    offender?: Character;
+
+    @Property({ type: 'string' })
+    reported!: string;
 
     @Property({ type: 'string' })
     profile!: string;
+
+    @Property({ type: 'string' })
+    uuid!: string;
 
     @Property({ type: 'number' })
     world?: number;
 
     @Property({ type: 'number' })
-    locX?: number;
-
-    @Property({ type: 'number' })
-    locY?: number;
-
-    @Property({ type: 'number' })
-    locZ?: number;
+    coord?: number;
 
     // rule number
     @Property({ type: 'number' })
