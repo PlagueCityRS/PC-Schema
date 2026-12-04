@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Collection, sql, Opt } from '@mikro-orm/core';
 import { Entity, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 import { Offence, Account, CharacterLogin, ForumPost, ForumThread, ForumGroup } from '../SchemaExports.js';
@@ -19,7 +20,7 @@ export class Character {
     @Property({ type: 'datetime', nullable: true })
     passwordUpdated?: Date;
 
-    @Property({ type: 'string' })
+    @Property({ type: 'string', nullable: true })
     registrationIp?: string;
 
     @Property({ type: 'datetime', defaultRaw: sql.now() })
@@ -40,7 +41,7 @@ export class Character {
     @OneToMany(() => Offence, (offence: Offence) => offence.character, { mappedBy: 'character' })
     offences = new Collection<Offence>(this);
 
-    @ManyToOne(() => Account)
+    @ManyToOne(() => Account, { nullable: true })
     account?: Account;
 
     /* Forum Related Properties */

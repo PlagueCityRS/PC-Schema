@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, ManyToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 import { Character } from '../SchemaExports.js';
 

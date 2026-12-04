@@ -133,7 +133,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -303,7 +303,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -410,7 +410,8 @@
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "account"
+          "referencedTableName": "account",
+          "deleteRule": "set null"
         }
       },
       "comment": null
@@ -475,7 +476,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -492,7 +493,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -3561,23 +3562,6 @@
           "enumItems": [],
           "mappedType": "bigint"
         },
-        "appeal_offence_ip": {
-          "name": "appeal_offence_ip",
-          "type": "text",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "unique": false,
-          "length": null,
-          "precision": null,
-          "scale": null,
-          "default": null,
-          "comment": null,
-          "collation": null,
-          "enumItems": [],
-          "mappedType": "text"
-        },
         "blackmarks": {
           "name": "blackmarks",
           "type": "real",
@@ -3716,12 +3700,12 @@
         },
         "id": {
           "name": "id",
-          "type": "bigint",
+          "type": "integer",
           "unsigned": false,
-          "autoincrement": false,
+          "autoincrement": true,
           "primary": true,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -3729,14 +3713,14 @@
           "comment": null,
           "collation": null,
           "enumItems": [],
-          "mappedType": "bigint"
+          "mappedType": "integer"
         },
         "ip": {
           "name": "ip",
           "type": "text",
           "unsigned": false,
           "autoincrement": false,
-          "primary": true,
+          "primary": false,
           "nullable": false,
           "unique": false,
           "length": null,
@@ -3838,12 +3822,11 @@
         {
           "columnNames": [
             "appeal_id",
-            "appeal_offence_id",
-            "appeal_offence_ip"
+            "appeal_offence_id"
           ],
           "composite": true,
           "constraint": false,
-          "keyName": "offence_appeal_id_appeal_offence_id_appeal_offence_ip_index",
+          "keyName": "offence_appeal_id_appeal_offence_id_index",
           "primary": false,
           "unique": false
         },
@@ -3873,17 +3856,6 @@
           ],
           "composite": false,
           "constraint": true,
-          "keyName": "offence_id_unique",
-          "primary": false,
-          "unique": true
-        },
-        {
-          "columnNames": [
-            "id",
-            "ip"
-          ],
-          "composite": true,
-          "constraint": true,
           "keyName": "primary",
           "primary": true,
           "unique": true
@@ -3892,18 +3864,27 @@
       "checks": [],
       "triggers": [],
       "foreignKeys": {
-        "offence_appeal_id_appeal_offence_id_appeal_offence_ip_foreign": {
+        "offence_appeal_id_foreign": {
           "columnNames": [
-            "appeal_id",
-            "appeal_offence_id",
-            "appeal_offence_ip"
+            "appeal_id"
           ],
-          "constraintName": "offence_appeal_id_appeal_offence_id_appeal_offence_ip_foreign",
+          "constraintName": "offence_appeal_id_foreign",
           "localTableName": "offence",
           "referencedColumnNames": [
-            "id",
-            "offence_id",
-            "offence_ip"
+            "id"
+          ],
+          "referencedTableName": "offence_appeal",
+          "updateRule": "cascade",
+          "deleteRule": "set null"
+        },
+        "offence_appeal_offence_id_foreign": {
+          "columnNames": [
+            "appeal_offence_id"
+          ],
+          "constraintName": "offence_appeal_offence_id_foreign",
+          "localTableName": "offence",
+          "referencedColumnNames": [
+            "offence_id"
           ],
           "referencedTableName": "offence_appeal",
           "updateRule": "cascade",
@@ -4022,23 +4003,6 @@
           "enumItems": [],
           "mappedType": "bigint"
         },
-        "offence_ip": {
-          "name": "offence_ip",
-          "type": "text",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": true,
-          "nullable": false,
-          "unique": false,
-          "length": null,
-          "precision": null,
-          "scale": null,
-          "default": null,
-          "comment": null,
-          "collation": null,
-          "enumItems": [],
-          "mappedType": "text"
-        },
         "status": {
           "name": "status",
           "type": "integer",
@@ -4070,20 +4034,18 @@
         },
         {
           "columnNames": [
-            "offence_id",
-            "offence_ip"
+            "offence_id"
           ],
-          "composite": true,
+          "composite": false,
           "constraint": false,
-          "keyName": "offence_appeal_offence_id_offence_ip_index",
+          "keyName": "offence_appeal_offence_id_index",
           "primary": false,
           "unique": false
         },
         {
           "columnNames": [
             "id",
-            "offence_id",
-            "offence_ip"
+            "offence_id"
           ],
           "composite": true,
           "constraint": true,
@@ -4095,19 +4057,16 @@
       "checks": [],
       "triggers": [],
       "foreignKeys": {
-        "offence_appeal_offence_id_offence_ip_foreign": {
+        "offence_appeal_offence_id_foreign": {
           "columnNames": [
-            "offence_id",
-            "offence_ip"
+            "offence_id"
           ],
-          "constraintName": "offence_appeal_offence_id_offence_ip_foreign",
+          "constraintName": "offence_appeal_offence_id_foreign",
           "localTableName": "offence_appeal",
           "referencedColumnNames": [
-            "id",
-            "ip"
+            "id"
           ],
-          "referencedTableName": "offence",
-          "updateRule": "cascade"
+          "referencedTableName": "offence"
         }
       },
       "comment": null
@@ -4121,7 +4080,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -4183,30 +4142,13 @@
           "enumItems": [],
           "mappedType": "bigint"
         },
-        "offence_ip": {
-          "name": "offence_ip",
-          "type": "text",
-          "unsigned": false,
-          "autoincrement": false,
-          "primary": false,
-          "nullable": true,
-          "unique": false,
-          "length": null,
-          "precision": null,
-          "scale": null,
-          "default": null,
-          "comment": null,
-          "collation": null,
-          "enumItems": [],
-          "mappedType": "text"
-        },
         "offender_id": {
           "name": "offender_id",
           "type": "integer",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -4257,7 +4199,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -4308,7 +4250,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -4393,7 +4335,7 @@
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
-          "nullable": false,
+          "nullable": true,
           "unique": false,
           "length": null,
           "precision": null,
@@ -4408,12 +4350,11 @@
       "indexes": [
         {
           "columnNames": [
-            "offence_id",
-            "offence_ip"
+            "offence_id"
           ],
-          "composite": true,
+          "composite": false,
           "constraint": true,
-          "keyName": "offence_report_offence_id_offence_ip_unique",
+          "keyName": "offence_report_offence_id_unique",
           "primary": false,
           "unique": true
         },
@@ -4461,19 +4402,16 @@
       "checks": [],
       "triggers": [],
       "foreignKeys": {
-        "offence_report_offence_id_offence_ip_foreign": {
+        "offence_report_offence_id_foreign": {
           "columnNames": [
-            "offence_id",
-            "offence_ip"
+            "offence_id"
           ],
-          "constraintName": "offence_report_offence_id_offence_ip_foreign",
+          "constraintName": "offence_report_offence_id_foreign",
           "localTableName": "offence_report",
           "referencedColumnNames": [
-            "id",
-            "ip"
+            "id"
           ],
           "referencedTableName": "offence",
-          "updateRule": "cascade",
           "deleteRule": "set null"
         },
         "offence_report_offender_id_foreign": {
@@ -4485,7 +4423,8 @@
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "character"
+          "referencedTableName": "character",
+          "deleteRule": "set null"
         },
         "offence_report_reporter_id_foreign": {
           "columnNames": [

@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Collection } from '@mikro-orm/core';
 import { Entity, PrimaryKey, Property, OneToMany, ManyToMany } from '@mikro-orm/decorators/es';
 import { Character, ForumPermission } from '../SchemaExports.js';
