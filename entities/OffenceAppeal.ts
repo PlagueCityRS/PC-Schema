@@ -7,7 +7,7 @@ export class OffenceAppeal {
     @PrimaryKey({ unique: true, type: 'number' })
     id!: number;
 
-    @ManyToOne(() => Offence, { primary: true })
+    @ManyToOne(() => Offence)
     offence!: Offence;
 
     @Property({ type: 'int' })
