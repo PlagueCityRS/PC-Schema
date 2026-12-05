@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 
 // id: Generated<number>;

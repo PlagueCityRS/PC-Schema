@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, Property, OneToOne } from '@mikro-orm/decorators/es';
 import { Character } from '../SchemaExports.js';
 
@@ -7,17 +8,17 @@ export class CharacterLogin {
     character!: Character;
 
     @Property({ type: 'text' })
-    profile!: String;
+    profile!: string;
 
-    @Property({ type: 'boolean' })
-    loggedIn!: Boolean;
+    @Property({ type: 'number', default: 0 })
+    loggedIn: number = 0;
 
-    @Property({ type: 'datetime' })
-    loginTime?: Date = new Date();
+    @Property({ type: 'datetime', nullable: true })
+    loginTime?: Date;
 
-    @Property({ type: 'boolean' })
-    loggedOut!: Boolean;
+    @Property({ type: 'number', default: 0 })
+    loggedOut: number = 0;
 
-    @Property({ type: 'datetime' })
-    logoutTime?: Date = new Date();
+    @Property({ type: 'datetime', nullable: true })
+    logoutTime?: Date;
 }

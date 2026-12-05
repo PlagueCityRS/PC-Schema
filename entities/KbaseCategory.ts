@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, ManyToOne, Property } from '@mikro-orm/decorators/es';
 import { KbaseItem } from '../SchemaExports.js';
 

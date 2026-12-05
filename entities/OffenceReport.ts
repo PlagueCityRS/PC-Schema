@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, ManyToOne, OneToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 import { Offence, Character } from '../SchemaExports.js';
 import { Opt, sql } from '@mikro-orm/core';
@@ -19,26 +20,26 @@ export class OffenceReport {
     @ManyToOne(() => Character)
     reporter!: Character;
 
-    @ManyToOne(() => Character)
-    offender!: Character;
+    @ManyToOne(() => Character, { nullable: true })
+    offender?: Character;
+
+    @Property({ type: 'string' })
+    reported!: string;
 
     @Property({ type: 'string' })
     profile!: string;
 
-    @Property({ type: 'number' })
+    @Property({ type: 'string' })
+    uuid!: string;
+
+    @Property({ type: 'number', nullable: true })
     world?: number;
 
-    @Property({ type: 'number' })
-    locX?: number;
-
-    @Property({ type: 'number' })
-    locY?: number;
-
-    @Property({ type: 'number' })
-    locZ?: number;
+    @Property({ type: 'number', nullable: true })
+    coord?: number;
 
     // rule number
-    @Property({ type: 'number' })
+    @Property({ type: 'number', nullable: true })
     reason?: number;
 
     @Property({ type: 'boolean', default: false })
@@ -50,6 +51,6 @@ export class OffenceReport {
     @ManyToOne(() => Character, { nullable: true })
     reviewedBy?: Character;
 
-    @Property({ type: 'string' })
+    @Property({ type: 'string', nullable: true })
     reviewFeedback?: string;
 }

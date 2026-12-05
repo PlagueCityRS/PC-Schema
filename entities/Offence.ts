@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, ManyToOne, OneToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 import { Character, OffenceAppeal, OffenceReport } from '../SchemaExports.js';
 
@@ -31,7 +32,7 @@ export class Offence {
     @Property({ type: 'smallint' })
     status!: number;
 
-    @Property({ primary: true, type: 'string', length: 255 })
+    @Property({ type: 'string', length: 255 })
     ip!: string;
 
     @OneToOne(() => OffenceReport, (report: OffenceReport) => report.offence, { mappedBy: 'offence', nullable: true })

@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Entity, ManyToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 import { Offence } from '../SchemaExports.js';
 
@@ -6,7 +7,7 @@ export class OffenceAppeal {
     @PrimaryKey({ unique: true, type: 'number' })
     id!: number;
 
-    @ManyToOne(() => Offence, { primary: true })
+    @ManyToOne(() => Offence)
     offence!: Offence;
 
     @Property({ type: 'int' })
