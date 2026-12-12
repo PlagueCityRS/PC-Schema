@@ -5,8 +5,8 @@ import { Character, OffenceAppeal, OffenceReport } from '../SchemaExports.js';
 // This is a mildly chonky table, a mid-chonk, lil chonker, just a lil mildly chonky guy
 @Entity()
 export class Offence {
-    @PrimaryKey({ unique: true, type: 'bigint' })
-    id!: bigint;
+    @PrimaryKey({ unique: true, type: 'int' })
+    id!: number;
 
     @Property({ type: 'int', default: 2 })
     module: number = 2;

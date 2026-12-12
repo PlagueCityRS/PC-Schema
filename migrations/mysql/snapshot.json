@@ -3692,7 +3692,7 @@
         },
         "id": {
           "name": "id",
-          "type": "bigint",
+          "type": "int",
           "unsigned": true,
           "autoincrement": true,
           "primary": true,
@@ -3705,7 +3705,7 @@
           "comment": null,
           "collation": null,
           "enumItems": [],
-          "mappedType": "bigint"
+          "mappedType": "integer"
         },
         "ip": {
           "name": "ip",
@@ -3965,7 +3965,7 @@
         },
         "offence_id": {
           "name": "offence_id",
-          "type": "bigint",
+          "type": "int",
           "unsigned": true,
           "autoincrement": false,
           "primary": false,
@@ -3978,7 +3978,7 @@
           "comment": null,
           "collation": null,
           "enumItems": [],
-          "mappedType": "bigint"
+          "mappedType": "integer"
         },
         "status": {
           "name": "status",
@@ -4093,7 +4093,7 @@
         },
         "offence_id": {
           "name": "offence_id",
-          "type": "bigint",
+          "type": "int",
           "unsigned": true,
           "autoincrement": false,
           "primary": false,
@@ -4106,7 +4106,7 @@
           "comment": null,
           "collation": null,
           "enumItems": [],
-          "mappedType": "bigint"
+          "mappedType": "integer"
         },
         "offender_id": {
           "name": "offender_id",

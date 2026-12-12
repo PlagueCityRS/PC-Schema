@@ -1,8 +1,8 @@
 import { Migration } from '@mikro-orm/migrations';
 
-export class Migration20261205051900 extends Migration {
+export class Migration20261212192843 extends Migration {
 
-  override name = 'Migration20261205051900';
+  override name = 'Migration20261212192843';
 
   override up(): void | Promise<void> {
     this.addSql(`create table \`account\` (\`id\` integer not null primary key autoincrement, \`email\` text null, \`oauth\` text not null, \`created_at\` datetime not null default current_timestamp, \`last_login\` datetime null, \`character_limit\` integer not null default 3);`);
@@ -83,10 +83,10 @@ export class Migration20261205051900 extends Migration {
     this.addSql(`create index \`offence_appeal_id_index\` on \`offence\` (\`appeal_id\`);`);
     this.addSql(`create index \`offence_created_by_id_index\` on \`offence\` (\`created_by_id\`);`);
 
-    this.addSql(`create table \`offence_appeal\` (\`id\` integer not null primary key autoincrement, \`offence_id\` bigint not null, \`status\` integer not null, \`appeal_text\` text not null, \`appeal_response\` text null, \`appeal_date\` datetime not null, constraint \`offence_appeal_offence_id_foreign\` foreign key (\`offence_id\`) references \`offence\` (\`id\`));`);
+    this.addSql(`create table \`offence_appeal\` (\`id\` integer not null primary key autoincrement, \`offence_id\` integer not null, \`status\` integer not null, \`appeal_text\` text not null, \`appeal_response\` text null, \`appeal_date\` datetime not null, constraint \`offence_appeal_offence_id_foreign\` foreign key (\`offence_id\`) references \`offence\` (\`id\`));`);
     this.addSql(`create index \`offence_appeal_offence_id_index\` on \`offence_appeal\` (\`offence_id\`);`);
 
-    this.addSql(`create table \`offence_report\` (\`id\` integer not null primary key autoincrement, \`offence_id\` bigint null, \`datetime\` datetime not null default current_timestamp, \`p_mod_mute\` integer not null default false, \`reporter_id\` integer not null, \`offender_id\` integer null, \`reported\` text not null, \`profile\` text not null default 'main', \`uuid\` text not null, \`world\` integer null, \`coord\` integer null, \`reason\` integer null, \`reviewed\` integer not null default false, \`reviewed_at\` datetime not null default current_timestamp, \`reviewed_by_id\` integer null, \`review_feedback\` text null, constraint \`offence_report_offence_id_foreign\` foreign key (\`offence_id\`) references \`offence\` (\`id\`) on delete set null, constraint \`offence_report_reporter_id_foreign\` foreign key (\`reporter_id\`) references \`character\` (\`id\`), constraint \`offence_report_offender_id_foreign\` foreign key (\`offender_id\`) references \`character\` (\`id\`) on delete set null, constraint \`offence_report_reviewed_by_id_foreign\` foreign key (\`reviewed_by_id\`) references \`character\` (\`id\`) on delete set null);`);
+    this.addSql(`create table \`offence_report\` (\`id\` integer not null primary key autoincrement, \`offence_id\` integer null, \`datetime\` datetime not null default current_timestamp, \`p_mod_mute\` integer not null default false, \`reporter_id\` integer not null, \`offender_id\` integer null, \`reported\` text not null, \`profile\` text not null default 'main', \`uuid\` text not null, \`world\` integer null, \`coord\` integer null, \`reason\` integer null, \`reviewed\` integer not null default false, \`reviewed_at\` datetime not null default current_timestamp, \`reviewed_by_id\` integer null, \`review_feedback\` text null, constraint \`offence_report_offence_id_foreign\` foreign key (\`offence_id\`) references \`offence\` (\`id\`) on delete set null, constraint \`offence_report_reporter_id_foreign\` foreign key (\`reporter_id\`) references \`character\` (\`id\`), constraint \`offence_report_offender_id_foreign\` foreign key (\`offender_id\`) references \`character\` (\`id\`) on delete set null, constraint \`offence_report_reviewed_by_id_foreign\` foreign key (\`reviewed_by_id\`) references \`character\` (\`id\`) on delete set null);`);
     this.addSql(`create unique index \`offence_report_offence_id_unique\` on \`offence_report\` (\`offence_id\`);`);
     this.addSql(`create index \`offence_report_reporter_id_index\` on \`offence_report\` (\`reporter_id\`);`);
     this.addSql(`create index \`offence_report_offender_id_index\` on \`offence_report\` (\`offender_id\`);`);
