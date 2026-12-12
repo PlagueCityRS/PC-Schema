@@ -3692,7 +3692,7 @@
         },
         "id": {
           "name": "id",
-          "type": "bigint",
+          "type": "integer",
           "unsigned": false,
           "autoincrement": true,
           "primary": true,
@@ -3705,7 +3705,7 @@
           "comment": null,
           "collation": null,
           "enumItems": [],
-          "mappedType": "bigint"
+          "mappedType": "integer"
         },
         "ip": {
           "name": "ip",
