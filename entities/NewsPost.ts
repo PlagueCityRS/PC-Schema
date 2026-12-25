@@ -37,4 +37,7 @@ export class NewsPost {
 
     @Property({ type: 'datetime' })
     updated!: Date;
+
+    @Property({ type: 'datetime', nullable: true })
+    deleted?: Date;
 }
